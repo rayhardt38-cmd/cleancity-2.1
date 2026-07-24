@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services & Pricing | CleanCity Laundry</title>
+    <meta name="description" content="CleanCity Laundry services and pricing — laundry, bedding, carpet cleaning, express service, and pickup & delivery in Chuka.">
+    <style>
+        /* CSS RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* SHADES OF BLUE & WHITE PALETTE */
+        :root {
+            --navy-blue: #092c5c;
+            --vibrant-blue: #0066cc;
+            --sky-blue: #e6f2ff;
+            --ice-blue: #f4f8fc;
+            --white: #ffffff;
+            --dark-gray: #333;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+        }
+
+        h1, h2, h3, h4 { color: var(--navy-blue); }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* KEYFRAME ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            background-color: var(--vibrant-blue);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(0, 92, 230, 0.15);
+        }
+        .btn:hover {
+            background-color: #004ea3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 92, 230, 0.25);
+        }
+
+        /* Small, sleek Add to Cart button */
+        .btn-add {
+            background-color: var(--vibrant-blue);
+            color: var(--white);
+            border: none;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 75px;
+            text-align: center;
+        }
+
+        .btn-add:hover {
+            background-color: #004ea3;
+            transform: scale(1.05);
+        }
+
+        /* Active state when an item is added */
+        .btn-add.added {
+            background-color: var(--navy-blue);
+        }
+
+        /* HEADER / NAV */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--sky-blue);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .logo-img { height: 60px; width: auto; object-fit: contain; }
+        .logo-text { display: flex; flex-direction: column; line-height: 1; }
+        .logo-main { font-size: 1.8rem; font-weight: 900; color: var(--navy-blue); text-transform: uppercase; letter-spacing: 1px; }
+        .logo-sub { font-size: 0.9rem; font-weight: 600; color: var(--vibrant-blue); text-transform: uppercase; letter-spacing: 6px; border-top: 2px solid var(--vibrant-blue); margin-top: 3px; padding-top: 3px; }
+
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { font-weight: 700; color: var(--navy-blue); text-transform: uppercase; font-size: 0.9rem; transition: color 0.2s ease; padding-bottom: 5px; }
+        .nav-links a:hover { color: var(--vibrant-blue); }
+        .nav-links a.active { color: var(--vibrant-blue); border-bottom: 2px solid var(--vibrant-blue); }
+
+        /* HERO SECTION */
+        .hero { 
+            background-image: linear-gradient(rgba(244, 248, 252, 0.85), rgba(244, 248, 252, 0.85)), url('laundry-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 80px 20px; 
+            text-align: center; 
+            border-bottom: 1px solid var(--sky-blue); 
+        }
+        
+        .hero h1 { 
+            font-size: 3.5rem; 
+            margin-bottom: 10px; 
+            font-weight: 900; 
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .hero .tagline { 
+            font-family: 'Brush Script MT', cursive, sans-serif; 
+            font-size: 2.5rem; 
+            color: var(--vibrant-blue); 
+            margin-bottom: 10px; 
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+
+        /* DYNAMIC PRICING GRID LAYOUT */
+        .pricing-section {
+            padding: 60px 0;
+            background-color: var(--ice-blue);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border: 1px solid var(--sky-blue);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(9, 44, 92, 0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(9, 44, 92, 0.08);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid var(--sky-blue);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--vibrant-blue);
+        }
+
+        .card-header h3 {
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .card-header .sub-header-text {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--vibrant-blue);
+            text-transform: none;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--sky-blue);
+            gap: 10px;
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--navy-blue);
+            background-color: var(--sky-blue);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        /* STATIC BOTTOM CHECKOUT AREA */
+        .bottom-checkout-section {
+            padding: 40px 0;
+            background-color: var(--ice-blue);
+            text-align: center;
+            border-top: 1px solid var(--sky-blue);
+        }
+
+        .checkout-box {
+            background-color: var(--white);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--sky-blue);
+            box-shadow: 0 4px 10px rgba(9, 44, 92, 0.05);
+        }
+
+        .checkout-box h3 {
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .checkout-summary {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* FLOATING CART SUMMARY BAR */
+        .cart-sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--navy-blue);
+            color: var(--white);
+            padding: 15px 20px;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .cart-bar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-info {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .cart-info span {
+            color: var(--sky-blue);
+            font-weight: 800;
+        }
+
+        .btn-whatsapp-floating {
+            background-color: #25d366; /* WhatsApp Green */
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .btn-whatsapp-floating:hover {
+            background-color: #128c7e;
+            transform: translateY(-2px);
+        }
+
+        /* VIP PERKS SECTION */
+        .perks-section {
+            padding: 60px 0;
+            background-color: var(--white);
+        }
+
+        .perks-container {
+            background-color: var(--navy-blue);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 45px 30px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(9, 44, 92, 0.15);
+        }
+
+        .perks-container h2 {
+            color: var(--white);
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 35px;
+        }
+
+        .perks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .perk-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 25px 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .perk-card:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .perk-badge {
+            color: var(--sky-blue);
+            font-weight: 800;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .perk-desc {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        /* FOOTER */
+        footer { 
+            background-color: var(--navy-blue); 
+            color: var(--white); 
+            text-align: center; 
+            padding: 40px 20px; 
+            border-top: 5px solid var(--vibrant-blue); 
+            padding-bottom: 80px; /* Leave space so floating bar doesn't cover footer content */
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero .tagline { font-size: 2rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .perks-container h2 { font-size: 1.7rem; }
+            .cart-bar-container { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo-container">
+                <img src="logo.jpeg" alt="CleanCity Laundry Logo" class="logo-img">
+                <div class="logo-text">
+                    <span class="logo-main">CleanCity</span>
+                    <span class="logo-sub">Laundry</span>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html" class="active">Services & Pricing</a></li>
+                </ul>
+            </nav>
+            <div style="display: flex; gap: 10px;">
+                <a href="tel:+254758958470" class="btn" style="background-color: var(--navy-blue);">📞 Call Us</a>
+                <a href="https://wa.me/254758958470" class="btn" target="_blank" style="display:inline-flex; align-items:center; gap:8px;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="18" height="18" fill="white">
+        <path d="M16 2C8.268 2 2 8.268 2 16c0 2.444.659 4.733 1.807 6.704L2 30l7.479-1.779A13.94 13.94 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6a11.54 11.54 0 0 1-5.885-1.607l-.422-.251-4.438 1.055 1.086-4.32-.276-.444A11.56 11.56 0 0 1 4.4 16C4.4 9.593 9.593 4.4 16 4.4S27.6 9.593 27.6 16 22.407 27.6 16 27.6zm6.39-8.687c-.35-.175-2.07-1.02-2.39-1.137-.32-.116-.553-.175-.786.175s-.902 1.137-1.105 1.37c-.203.232-.407.262-.757.087-.35-.175-1.478-.545-2.815-1.737-1.04-.928-1.743-2.073-1.947-2.423-.203-.35-.022-.539.153-.713.157-.157.35-.408.524-.612.175-.204.233-.35.35-.583.116-.233.058-.437-.029-.612-.087-.175-.786-1.895-1.077-2.595-.283-.681-.571-.588-.786-.599l-.67-.012c-.233 0-.612.087-.932.437-.32.35-1.224 1.196-1.224 2.916s1.253 3.383 1.427 3.616c.175.233 2.466 3.765 5.976 5.279.835.36 1.487.575 1.995.736.838.266 1.601.228 2.204.138.672-.1 2.07-.847 2.362-1.664.291-.816.291-1.516.204-1.664-.087-.146-.32-.233-.67-.408z"/>
+    </svg>
+    WhatsApp Us
+</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Our Services & Pricing</h1>
+            <div class="tagline">Affordable rates, premium results</div>
+        </div>
+    </section>
+
+    <section class="pricing-section">
+        <div class="container">
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <div class="card-header">
+                        <div class="card-icon">🧺</div>
+                        <div>
+                            <h3>Laundry</h3>
+                            <span class="sub-header-text">Per Basket (Wash, Dry & Fold)</span>
+                        </div>
+                    </div>
+                    <ul class="service-list">
+                        <li class="service-item">
+                            <span class="item-name">Small Basket</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 300</span>
+                                <button class="btn-add" onclick="toggleCart('Small Basket (Laundry)', 300, this)">Add</button>
+                            </div>
+                        </li>
+                        <li class="service-item">
+                            <span class="item-name">Medium Basket</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 350</span>
+                                <button class="btn-add" onclick="toggleCart('Medium Basket (Laundry)', 350, this)">Add</button>
+                            </div>
+                        </li>
+                        <li class="service-item">
+                            <span class="item-name">Large Basket</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 400</span>
+                                <button class="btn-add" onclick="toggleCart('Large Basket (Laundry)', 400, this)">Add</button>
+                            </div>
+                        </li>
+                        <li class="service-item">
+                            <span class="item-name">Extra Large Basket</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 450</span>
+                                <button class="btn-add" onclick="toggleCart('Extra Large Basket (Laundry)', 450, this)">Add</button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-header">
+                        <div class="card-icon">⚡</div>
+                        <div>
+                            <h3>Express Service</h3>
+                            <span class="sub-header-text">When you need it fast</span>
+                        </div>
+                    </div>
+                    <ul class="service-list">
+                        <li class="service-item">
+                            <span class="item-name">Same Day Cleaning</span> 
+                            <div class="item-actions">
+                                <span class="item-price">+KSh 50</span>
+                                <button class="btn-add" onclick="toggleCart('Same Day Cleaning Add-on', 50, this)">Add</button>
+                            </div>
+                        </li>
+                        <li class="service-item">
+                            <span class="item-name">2-Hour Emergency Wash</span> 
+                            <div class="item-actions">
+                                <span class="item-price">+KSh 100</span>
+                                <button class="btn-add" onclick="toggleCart('2-Hour Emergency Add-on', 100, this)">Add</button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-header">
+                        <div class="card-icon">🛏️</div>
+                        <div>
+                            <h3>Bedding</h3>
+                            <span class="sub-header-text">Fresh sheets, deeper sleep</span>
+                        </div>
+                    </div>
+                    <ul class="service-list">
+                        <li class="service-item">
+                            <span class="item-name">Bedsheets (per piece)</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 150</span>
+                                <button class="btn-add" onclick="toggleCart('Bedsheets (Per Piece)', 150, this)">Add</button>
+                            </div>
+                        </li>
+                        <li class="service-item">
+                            <span class="item-name">Duvet (Light)</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 300</span>
+                                <button class="btn-add" onclick="toggleCart('Duvet (Light)', 300, this)">Add</button>
+                            </div>
+                        </li>
+                        <li class="service-item">
+                            <span class="item-name">Duvet (Heavy)</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 400</span>
+                                <button class="btn-add" onclick="toggleCart('Duvet (Heavy)', 400, this)">Add</button>
+                            </div>
+                        </li>
+                        <li class="service-item">
+                            <span class="item-name">Blankets</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 250</span>
+                                <button class="btn-add" onclick="toggleCart('Blankets', 250, this)">Add</button>
+                            </div>
+                        </li>
+                        <li class="service-item">
+                            <span class="item-name">Pillow (each)</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 80</span>
+                                <button class="btn-add" onclick="toggleCart('Pillow (Each)', 80, this)">Add</button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-header">
+                        <div class="card-icon">🧹</div>
+                        <div>
+                            <h3>Carpet Cleaning</h3>
+                            <span class="sub-header-text">Deep fiber restoration</span>
+                        </div>
+                    </div>
+                    <ul class="service-list">
+                        <li class="service-item">
+                            <span class="item-name">5 × 8 Carpet</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 350</span>
+                                <button class="btn-add" onclick="toggleCart('5 x 8 Carpet', 350, this)">Add</button>
+                            </div>
+                        </li>
+                        <li class="service-item">
+                            <span class="item-name">6 × 9 Carpet</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 450</span>
+                                <button class="btn-add" onclick="toggleCart('6 x 9 Carpet', 450, this)">Add</button>
+                            </div>
+                        </li>
+                        <li class="service-item">
+                            <span class="item-name">7 × 10 Carpet</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 650</span>
+                                <button class="btn-add" onclick="toggleCart('7 x 10 Carpet', 650, this)">Add</button>
+                            </div>
+                        </li>
+                        <li class="service-item">
+                            <span class="item-name">8 × 11 & Above</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 850</span>
+                                <button class="btn-add" onclick="toggleCart('8 x 11 & Above Carpet', 850, this)">Add</button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-header">
+                        <div class="card-icon">👟</div>
+                        <div>
+                            <h3>Special Items</h3>
+                            <span class="sub-header-text">Delicate & structural items</span>
+                        </div>
+                    </div>
+                    <ul class="service-list">
+                        <li class="service-item">
+                            <span class="item-name">Shoes (pair)</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 200</span>
+                                <button class="btn-add" onclick="toggleCart('Shoes (Pair)', 200, this)">Add</button>
+                            </div>
+                        </li>
+                        <li class="service-item">
+                            <span class="item-name">Hoodies</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 150</span>
+                                <button class="btn-add" onclick="toggleCart('Hoodies', 150, this)">Add</button>
+                            </div>
+                        </li>
+                        <li class="service-item">
+                            <span class="item-name">Jackets</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 200</span>
+                                <button class="btn-add" onclick="toggleCart('Jackets', 200, this)">Add</button>
+                            </div>
+                        </li>
+                        <li class="service-item">
+                            <span class="item-name">Curtains (set)</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 300</span>
+                                <button class="btn-add" onclick="toggleCart('Curtains (Set)', 300, this)">Add</button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-header">
+                        <div class="card-icon">🚚</div>
+                        <div>
+                            <h3>Pickup & Delivery</h3>
+                            <span class="sub-header-text">Convenience right at your door</span>
+                        </div>
+                    </div>
+                    <ul class="service-list">
+                        <li class="service-item">
+                            <span class="item-name">Within Chuka Town</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 50</span>
+                                <button class="btn-add" onclick="toggleCart('Delivery Within Chuka Town', 50, this)">Add</button>
+                            </div>
+                        </li>
+                        <li class="service-item">
+                            <span class="item-name">Outside Town</span> 
+                            <div class="item-actions">
+                                <span class="item-price">KSh 100</span>
+                                <button class="btn-add" onclick="toggleCart('Delivery Outside Town', 100, this)">Add</button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="bottom-checkout-section">
+        <div class="container">
+            <div class="checkout-box" id="staticCheckoutBox">
+                <h3>Your Booking Summary</h3>
+                <p class="checkout-summary" id="staticSummaryText">No services selected yet. Add services above to start booking!</p>
+                <button class="btn" id="staticBookBtn" onclick="sendWhatsAppOrder()" disabled style="background-color: #cbd5e1; cursor: not-allowed; box-shadow: none;">Select Services Above</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-sticky-bar" id="cartBar">
+        <div class="cart-bar-container">
+            <div class="cart-info">Selected Items: <span id="barCount">0</span> | Est. Total: <span id="barTotal">KSh 0</span></div>
+            <button class="btn-whatsapp-floating" onclick="sendWhatsAppOrder()">Book via WhatsApp 💬</button>
+        </div>
+    </div>
+
+    <section class="perks-section">
+        <div class="container">
+            <div class="perks-container">
+                <h2>⭐ VIP Customer Perks ⭐</h2>
+                <div class="perks-grid">
+                    <div class="perk-card">
+                        <div class="perk-badge">5th Wash</div>
+                        <div class="perk-desc">Free Pickup & Delivery</div>
+                    </div>
+                    <div class="perk-card">
+                        <div class="perk-badge">3+ Baskets</div>
+                        <div class="perk-desc">Special Bulk Discount</div>
+                    </div>
+                    <div class="perk-card">
+                        <div class="perk-badge">Weekly Clients</div>
+                        <div class="perk-desc">Exclusive Loyalty Rates</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 style="color: white; margin-bottom: 5px;">CleanCity Laundry</h2>
+            <p style="color: #cbd5e1;">Chuka University</p>
+            <p style="margin-top: 20px; font-size: 0.9rem; color: #94a3b8;">&copy; 2026 CleanCity Laundry. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        function toggleCart(serviceName, price, buttonElement) {
+            const index = cart.findIndex(item => item.name === serviceName);
+
+            if (index > -1) {
+                cart.splice(index, 1);
+                buttonElement.innerText = "Add";
+                buttonElement.classList.remove("added");
+            } else {
+                cart.push({ name: serviceName, price: price });
+                buttonElement.innerText = "Added ✓";
+                buttonElement.classList.add("added");
+            }
+
+            updateUI();
+        }
+
+        function updateUI() {
+            let total = 0;
+            cart.forEach(item => total += item.price);
+
+            const cartBar = document.getElementById('cartBar');
+            if(cart.length > 0) {
+                cartBar.style.display = "block";
+                document.getElementById('barCount').innerText = cart.length;
+                document.getElementById('barTotal').innerText = `KSh ${total}`;
+            } else {
+                cartBar.style.display = "none";
+            }
+
+            const staticSummaryText = document.getElementById('staticSummaryText');
+            const staticBookBtn = document.getElementById('staticBookBtn');
+
+            if(cart.length > 0) {
+                staticSummaryText.innerText = `You have selected ${cart.length} service(s). Total Estimated Cost: KSh ${total}`;
+                staticBookBtn.innerText = "Book Now via WhatsApp";
+                staticBookBtn.disabled = false;
+                staticBookBtn.style.backgroundColor = "var(--vibrant-blue)";
+                staticBookBtn.style.cursor = "pointer";
+                staticBookBtn.style.boxShadow = "0 4px 6px rgba(0, 92, 230, 0.15)";
+            } else {
+                staticSummaryText.innerText = "No services selected yet. Add services above to start booking!";
+                staticBookBtn.innerText = "Select Services Above";
+                staticBookBtn.disabled = true;
+                staticBookBtn.style.backgroundColor = "#cbd5e1";
+                staticBookBtn.style.cursor = "not-allowed";
+                staticBookBtn.style.boxShadow = "none";
+            }
+        }
+
+        function sendWhatsAppOrder() {
+            if (cart.length === 0) return;
+
+            let total = 0;
+            let messageText = "Hi CleanCity Laundry, I would like to book the following services:\n\n";
+            
+            cart.forEach((item, index) => {
+                messageText += `${index + 1}. ${item.name} - KSh ${item.price}\n`;
+                total += item.price;
+            });
+
+            messageText += `\n*Estimated Total: KSh ${total}*`;
+            
+            const encodedMessage = encodeURIComponent(messageText);
+            const whatsappURL = `https://wa.me/254758958470?text=${encodedMessage}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            updateUI();
+        });
+    </script>
+</body>
+</html>
